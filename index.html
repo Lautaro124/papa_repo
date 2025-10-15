@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>¿Cómo Funciona un Sistema Solar On-Grid?</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+      }
+      .chart-container {
+        position: relative;
+        width: 100%;
+        max-width: 450px;
+        margin-left: auto;
+        margin-right: auto;
+        height: 300px;
+        max-height: 400px;
+      }
+      @media (min-width: 768px) {
+        .chart-container {
+          height: 350px;
+        }
+      }
+      .flow-arrow {
+        font-size: 2.5rem;
+        line-height: 1;
+        color: #78c0e0;
+        transform: translateY(50%);
+      }
+      .flow-card {
+        transition: all 0.3s ease-in-out;
+      }
+      .flow-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1),
+          0 8px 10px -6px rgb(0 0 0 / 0.1);
+      }
+    </style>
+  </head>
+  <body class="bg-[#F0F8FF]">
+    <div class="container mx-auto p-4 md:p-8">
+      <header class="text-center mb-12">
+        <h1 class="text-4xl md:text-5xl font-bold text-[#004AAD] mb-2">
+          Entendiendo el Sistema Solar On-Grid
+        </h1>
+        <p class="text-lg text-[#0094D1]">
+          ¡Energía Clara y Simple para un Futuro Sostenible!
+        </p>
+      </header>
+
+      <main>
+        <section id="how-it-works" class="mb-16">
+          <h2 class="text-3xl font-bold text-center text-[#004AAD] mb-10">
+            ¿Cómo Funciona? Un Viaje en 4 Pasos
+          </h2>
+          <div
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-9 items-center gap-y-8 lg:gap-x-4"
+          >
+            <div
+              class="lg:col-span-2 flow-card bg-white rounded-xl shadow-lg p-6 text-center"
+            >
+              <div class="text-4xl mb-3">☀️</div>
+              <h3 class="font-bold text-lg text-[#004AAD] mb-2">
+                1. Captación Solar
+              </h3>
+              <p class="text-sm text-gray-600">
+                Los paneles solares captan la luz del sol y la convierten en
+                electricidad de corriente continua (CC).
+              </p>
+            </div>
+            <div class="hidden lg:block text-center flow-arrow">→</div>
+            <div
+              class="lg:col-span-2 flow-card bg-white rounded-xl shadow-lg p-6 text-center"
+            >
+              <div class="text-4xl mb-3">🧠</div>
+              <h3 class="font-bold text-lg text-[#004AAD] mb-2">
+                2. Conversión de Energía
+              </h3>
+              <p class="text-sm text-gray-600">
+                El inversor, el cerebro del sistema, transforma la energía CC en
+                corriente alterna (CA) para usar en la propiedad.
+              </p>
+            </div>
+            <div class="hidden lg:block text-center flow-arrow">→</div>
+            <div
+              class="lg:col-span-2 flow-card bg-white rounded-xl shadow-lg p-6 text-center"
+            >
+              <div class="text-4xl mb-3">🏠</div>
+              <h3 class="font-bold text-lg text-[#004AAD] mb-2">
+                3. Autoconsumo
+              </h3>
+              <p class="text-sm text-gray-600">
+                La energía generada alimenta directamente los aparatos
+                eléctricos, reduciendo la necesidad de la red.
+              </p>
+            </div>
+            <div class="hidden lg:block text-center flow-arrow">→</div>
+            <div
+              class="lg:col-span-2 flow-card bg-white rounded-xl shadow-lg p-6 text-center"
+            >
+              <div class="text-4xl mb-3">⚡️</div>
+              <h3 class="font-bold text-lg text-[#004AAD] mb-2">
+                4. Apoyo de la Red
+              </h3>
+              <p class="text-sm text-gray-600">
+                De noche o en días nublados, el sistema toma energía
+                automáticamente de la red eléctrica convencional.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+          <div id="power-sources" class="bg-white rounded-xl shadow-lg p-6">
+            <h2 class="text-2xl font-bold text-center text-[#004AAD] mb-4">
+              Fuentes de Energía Durante el Día
+            </h2>
+            <p class="text-center text-gray-600 mb-4">
+              Un sistema solar on-grid combina inteligentemente la energía
+              autogenerada con la de la red para asegurar un suministro
+              ininterrumpido. Así podría verse un día típico.
+            </p>
+            <div class="chart-container">
+              <canvas id="powerSourcesChart"></canvas>
+            </div>
+          </div>
+
+          <div id="cost-comparison" class="bg-white rounded-xl shadow-lg p-6">
+            <h2 class="text-2xl font-bold text-center text-[#004AAD] mb-4">
+              Impacto Directo en el Ahorro
+            </h2>
+            <p class="text-center text-gray-600 mb-4">
+              Al producir tu propia energía, la dependencia de la red disminuye
+              drásticamente, lo que se traduce en un ahorro significativo en la
+              factura de luz.
+            </p>
+            <div class="chart-container">
+              <canvas id="savingsChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <section id="components" class="mb-16">
+          <h2 class="text-3xl font-bold text-center text-[#004AAD] mb-10">
+            Componentes Clave del Sistema
+          </h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div
+              class="bg-white rounded-xl shadow-lg p-6 text-center border-t-4 border-[#0094D1]"
+            >
+              <div class="text-5xl mb-4">☀️</div>
+              <h3 class="font-bold text-xl text-[#004AAD]">Paneles Solares</h3>
+              <p class="text-gray-600 mt-2">
+                Captan la radiación solar para iniciar el proceso de generación
+                eléctrica.
+              </p>
+            </div>
+            <div
+              class="bg-white rounded-xl shadow-lg p-6 text-center border-t-4 border-[#78C0E0]"
+            >
+              <div class="text-5xl mb-4">🧠</div>
+              <h3 class="font-bold text-xl text-[#004AAD]">Inversor On-Grid</h3>
+              <p class="text-gray-600 mt-2">
+                El cerebro que convierte y gestiona el flujo de energía hacia la
+                propiedad y la red.
+              </p>
+            </div>
+            <div
+              class="bg-white rounded-xl shadow-lg p-6 text-center border-t-4 border-[#0094D1]"
+            >
+              <div class="text-5xl mb-4">🔩</div>
+              <h3 class="font-bold text-xl text-[#004AAD]">
+                Estructura de Montaje
+              </h3>
+              <p class="text-gray-600 mt-2">
+                Sistema robusto que fija los paneles de forma segura al techo o
+                suelo.
+              </p>
+            </div>
+            <div
+              class="bg-white rounded-xl shadow-lg p-6 text-center border-t-4 border-[#78C0E0]"
+            >
+              <div class="text-5xl mb-4">🔌</div>
+              <h3 class="font-bold text-xl text-[#004AAD]">
+                Cableado y Protecciones
+              </h3>
+              <p class="text-gray-600 mt-2">
+                Conectan todos los componentes de forma segura y protegen el
+                sistema.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="safety"
+          class="bg-[#004AAD] text-white rounded-xl shadow-lg p-8"
+        >
+          <div
+            class="flex flex-col md:flex-row items-center text-center md:text-left"
+          >
+            <div class="text-6xl mb-4 md:mb-0 md:mr-6">🛡️</div>
+            <div>
+              <h2 class="text-3xl font-bold mb-2">
+                La Seguridad es Primordial
+              </h2>
+              <p>
+                En caso de un corte en la red eléctrica, el sistema solar se
+                apaga automáticamente. Esta función de seguridad, conocida como
+                "anti-isla", es vital para proteger al personal técnico que
+                trabaja en la reparación de las líneas, evitando cualquier
+                inyección de energía inesperada.
+              </p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="text-center mt-12 py-6 border-t border-[#A6DEEE]">
+        <p class="text-[#0094D1]">
+          Esta infografía demuestra cómo un sistema on-grid ofrece una solución
+          energética inteligente, económica y sostenible.
+        </p>
+      </footer>
+    </div>
+
+    <script>
+      const tooltipTitleCallback = {
+        plugins: {
+          tooltip: {
+            callbacks: {
+              title: function (tooltipItems) {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) {
+                  return label.join(" ");
+                } else {
+                  return label;
+                }
+              },
+            },
+          },
+        },
+      };
+
+      const powerSourcesCtx = document
+        .getElementById("powerSourcesChart")
+        .getContext("2d");
+      const powerSourcesChart = new Chart(powerSourcesCtx, {
+        type: "doughnut",
+        data: {
+          labels: ["Energía Solar Autogenerada", "Energía Tomada de la Red"],
+          datasets: [
+            {
+              label: "Distribución de Energía",
+              data: [75, 25],
+              backgroundColor: ["#0094D1", "#A6DEEE"],
+              borderColor: ["#004AAD", "#78C0E0"],
+              borderWidth: 2,
+              hoverOffset: 4,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            ...tooltipTitleCallback.plugins,
+            legend: {
+              position: "bottom",
+              labels: {
+                color: "#334155",
+              },
+            },
+          },
+        },
+      });
+
+      const savingsCtx = document
+        .getElementById("savingsChart")
+        .getContext("2d");
+      const savingsChart = new Chart(savingsCtx, {
+        type: "bar",
+        data: {
+          labels: ["Factura de Luz Mensual"],
+          datasets: [
+            {
+              label: "Costo Sin Sistema Solar",
+              data: [100],
+              backgroundColor: "#A6DEEE",
+              borderColor: "#78C0E0",
+              borderWidth: 1,
+            },
+            {
+              label: "Costo Con Sistema Solar",
+              data: [30],
+              backgroundColor: "#0094D1",
+              borderColor: "#004AAD",
+              borderWidth: 1,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: {
+              beginAtZero: true,
+              ticks: {
+                callback: function (value) {
+                  return "%" + value;
+                },
+                color: "#334155",
+              },
+            },
+            x: {
+              ticks: {
+                color: "#334155",
+              },
+            },
+          },
+          plugins: {
+            ...tooltipTitleCallback.plugins,
+            legend: {
+              position: "bottom",
+              labels: {
+                color: "#334155",
+              },
+            },
+          },
+        },
+      });
+    </script>
+  </body>
+</html>
